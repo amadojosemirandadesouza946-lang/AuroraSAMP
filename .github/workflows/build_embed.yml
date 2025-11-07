@@ -1,26 +1,32 @@
-name: Build AuroraSAMP
+name: Build and Embed AuroraSAMP
+
 on:
   push:
-    branches: [ main ]
+    branches:
+      - main
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: 🧩 Checkout repositório
         uses: actions/checkout@v4
 
-      - name: Instalar ferramentas
-        run: sudo apt-get update && sudo apt-get install -y zip
+      - name: 📦 Instalar ferramentas
+        run: sudo apt-get update && sudo apt-get install -y zip unzip
 
-      - name: Embutir web na APK
+      - name: 🧠 Embutir web dentro do APK
         run: |
-          mkdir -p embedded/assets
-          cp -r web/* embedded/assets/
-          cd embedded
-          zip -r ../AuroraSAMP_final.apk ../samp.apk assets
+          mkdir -p output
+          cp samp.apk output/AuroraSAMP.apk
+          cd output
+          zip -r AuroraSAMP.apk ../web/*
 
-      - name: Upload do APK final
-        uses: actions/upload-artifact@v4
+      - name: 🚀 Publicar APK nos Releases
+        uses: softprops/action-gh-release@v2
         with:
-          name: AuroraSAMP_final
-          path: AuroraSAMP_final.apk
+          tag_name: v1.${{ github.run_number }}
+          name: "AuroraSAMP Build ${{ github.run_number }}"
+          files: output/AuroraSAMP.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
