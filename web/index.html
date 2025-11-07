@@ -1,18 +1,46 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
+<!doctype html>
+<html lang="pt-br">
 <head>
-  <meta charset="UTF-8">
-  <title>Aurora Roleplay</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
+<title>Aurora Roleplay</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="container">
-    <img src="logo.png" alt="Logo">
-    <h1>Conectando ao servidor...</h1>
-    <audio autoplay loop>
-      <source src="audio.mp3" type="audio/mpeg">
-    </audio>
-  </div>
+  <div id="bg"></div>
+
+  <main class="card">
+    <div class="topbar">
+      <div class="user">Ruivinha_Souza</div>
+      <button id="settings" class="gear">⚙</button>
+    </div>
+
+    <div class="logo-wrap">
+      <img src="logo.png" alt="Aurora Logo" class="logo">
+    </div>
+
+    <h1 class="title">Aurora Roleplay</h1>
+    <p class="subtitle">Conecte-se agora ao servidor!</p>
+
+    <div class="fields">
+      <input id="nick" placeholder="Nickname" value="Amado_jose">
+      <input id="pass" placeholder="Password" type="password" value="********">
+    </div>
+
+    <button id="connect" class="primary">Iniciar</button>
+
+    <div class="footer-row">
+      <div class="socials">
+        <a href="#" id="discord" class="bubble">Discord</a>
+        <a href="#" id="youtube" class="bubble">YouTube</a>
+        <a href="#" id="instagram" class="bubble">Instagram</a>
+        <a href="#" id="whatsapp" class="bubble">WhatsApp</a>
+      </div>
+    </div>
+
+  </main>
+
+  <audio id="bgm" src="audio.mp3" loop></audio>
   <script src="script.js"></script>
 </body>
 </html>

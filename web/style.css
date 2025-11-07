@@ -1,13 +1,52 @@
-body {
-  background: linear-gradient(135deg, #0a001f, #1a0040);
-  color: white;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-  font-family: sans-serif;
+:root{
+  --accent:#ff8a2d;
+  --dark1:#0f0b0c;
+  --card-bg: rgba(12,7,7,0.65);
+  --muted: rgba(255,255,255,0.7);
+  --glass: rgba(255,255,255,0.06);
 }
-.container img {
-  width: 200px;
-  margin-bottom: 20px;
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family: "Inter",-apple-system,system-ui,Roboto,"Segoe UI",Arial;color:#fff}
+#bg{
+  position:fixed;inset:0;background-image:url('background.jpg');background-size:cover;background-position:center;filter:blur(6px) brightness(.8);
+  transform: scale(1.03);
+}
+/* fallback when background.jpg is not present (uses gradient) */
+#bg:empty{background:linear-gradient(135deg,#ff7a18 0%, #af002d 50%, #2b1055 100%);filter:blur(6px) brightness(.8)}
+
+.card{
+  position:relative;max-width:760px;margin:40px auto;padding:28px;border-radius:18px;background:var(--card-bg);backdrop-filter: blur(6px);
+  box-shadow:0 10px 40px rgba(0,0,0,0.6);display:flex;flex-direction:column;align-items:center;
+}
+
+.topbar{width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.user{background:rgba(0,0,0,0.3);padding:8px 12px;border-radius:20px;font-weight:600}
+.gear{background:transparent;border:0;color:var(--muted);font-size:18px}
+
+.logo-wrap{margin:6px 0 6px}
+.logo{width:260px;max-width:60vw;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,0.7);}
+
+.title{font-size:34px;margin:8px 0 0;letter-spacing:1px}
+.subtitle{color:var(--muted);margin-top:6px;margin-bottom:18px}
+
+.fields{width:100%;display:flex;flex-direction:column;gap:12px;margin:12px 0}
+.fields input{
+  width:100%;padding:14px 16px;border-radius:10px;border:0;background:var(--glass);color:#fff;font-size:15px;
+  outline: none;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+}
+
+.primary{
+  width:100%;padding:14px 18px;border-radius:12px;border:0;background:linear-gradient(90deg,var(--accent),#ff6b00);
+  color:#111;font-weight:700;font-size:18px;cursor:pointer;margin-top:8px;box-shadow:0 8px 20px rgba(255,138,45,0.14);
+}
+
+.footer-row{width:100%;margin-top:18px;display:flex;justify-content:center}
+.socials{display:flex;gap:10px}
+.bubble{display:inline-block;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,0.03);color:var(--muted);text-decoration:none;font-size:14px}
+
+@media(min-width:900px){
+  .card{margin-top:60px;padding:36px}
+  .logo{width:360px}
+  .title{font-size:40px}
 }
