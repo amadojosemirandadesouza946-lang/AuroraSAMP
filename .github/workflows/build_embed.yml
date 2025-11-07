@@ -1,32 +1,37 @@
-name: Build and Embed AuroraSAMP
+name: Build AuroraSAMP
 
 on:
   push:
-    branches:
-      - main
+    branches: [ main ]
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - name: 🧩 Checkout repositório
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: 📦 Instalar ferramentas
-        run: sudo apt-get update && sudo apt-get install -y zip unzip
+      - name: Instalar ferramentas
+        run: sudo apt update && sudo apt install -y zip apksigner default-jdk
 
-      - name: 🧠 Embutir web dentro do APK
+      - name: Embutir web no APK
         run: |
-          mkdir -p output
-          cp samp.apk output/AuroraSAMP.apk
-          cd output
-          zip -r AuroraSAMP.apk ../web/*
+          mkdir -p build
+          cp samp.apk build/AuroraSAMP_unsigned.apk
+          cd web
+          zip -r ../build/AuroraSAMP_unsigned.apk .
+          cd ..
 
-      - name: 🚀 Publicar APK nos Releases
-        uses: softprops/action-gh-release@v2
+      - name: Assinar APK (debug key)
+        run: |
+          keytool -genkeypair -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -dname "CN=Debug,O=Android,C=US" -keyalg RSA -keysize 2048 -validity 10000
+          apksigner sign --ks debug.keystore --ks-pass pass:android build/AuroraSAMP_unsigned.apk
+          mv build/AuroraSAMP_unsigned.apk build/AuroraSAMP_final.apk
+
+      - name: Upload APK final
+        uses: actions/upload-artifact@v4
         with:
-          tag_name: v1.${{ github.run_number }}
-          name: "AuroraSAMP Build ${{ github.run_number }}"
-          files: output/AuroraSAMP.apk
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          name: AuroraSAMP_final
+          path: build/AuroraSAMP_final.apk
+
