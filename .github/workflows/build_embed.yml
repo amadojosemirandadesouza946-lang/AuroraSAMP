@@ -1,0 +1,26 @@
+name: Build AuroraSAMP
+on:
+  push:
+    branches: [ main ]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Instalar ferramentas
+        run: sudo apt-get update && sudo apt-get install -y zip
+
+      - name: Embutir web na APK
+        run: |
+          mkdir -p embedded/assets
+          cp -r web/* embedded/assets/
+          cd embedded
+          zip -r ../AuroraSAMP_final.apk ../samp.apk assets
+
+      - name: Upload do APK final
+        uses: actions/upload-artifact@v4
+        with:
+          name: AuroraSAMP_final
+          path: AuroraSAMP_final.apk
